@@ -1,0 +1,98 @@
+{
+  "name": "docstring-mermaid",
+  "displayName": "Mermaid in Comments",
+  "description": "Render Mermaid fences inline in Python docstrings and source comments.",
+  "version": "0.1.0",
+  "publisher": "riemac",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riemac/docstring-mermaid.git"
+  },
+  "bugs": {
+    "url": "https://github.com/riemac/docstring-mermaid/issues"
+  },
+  "keywords": ["mermaid", "docstring", "comments", "python", "diagram"],
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "docstringMermaid",
+          "title": "Mermaid in Comments",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "docstringMermaid": [
+        {
+          "id": "docstringMermaid.renderer",
+          "name": "Mermaid Renderer",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "docstringMermaid.preview",
+        "title": "Open Diagram Preview",
+        "category": "Mermaid in Comments"
+      }
+    ],
+    "configuration": {
+      "title": "Mermaid in Comments",
+      "properties": {
+        "docstringMermaid.inline": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show Mermaid diagrams in place when the cursor is outside their fences."
+        },
+        "docstringMermaid.maxWidth": {
+          "type": "integer",
+          "default": 780,
+          "minimum": 150,
+          "maximum": 2000,
+          "scope": "resource",
+          "description": "Maximum width of an inline Mermaid diagram in pixels."
+        }
+      }
+    }
+  },
+  "files": [
+    "dist/**",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@lezer/javascript": "1.5.7",
+    "@lezer/python": "1.1.20",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "mermaid": "12.4.0"
+  }
+}
